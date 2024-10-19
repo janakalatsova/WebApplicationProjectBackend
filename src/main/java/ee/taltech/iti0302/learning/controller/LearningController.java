@@ -24,7 +24,7 @@ public class LearningController {
         this.userService = userService;
     }
 
-    @GetMapping("hello")
+    @GetMapping("/wow/hello")
     public String hello() {
         return "hello world!";
     }
