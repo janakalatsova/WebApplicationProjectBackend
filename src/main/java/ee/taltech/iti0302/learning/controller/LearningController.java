@@ -26,7 +26,7 @@ public class LearningController {
 
     @GetMapping("hello")
     public String hello() {
-        return "hello world";
+        return "hello world!";
     }
 
     @PostMapping
