@@ -1,0 +1,19 @@
+version: "3.7" # optional since v1.27.0
+services:
+  postgres:
+    image: postgres:14.1
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=HeavenlyPrinciples777
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+  web-project:
+    image: helianne/iti0302-backend:latest
+    container_name: web-project
+    restart: always
+    ports:
+      - '8080:8080'
+    volumes:
+      - /opt/web-project/application.properties:/app/application.properties
