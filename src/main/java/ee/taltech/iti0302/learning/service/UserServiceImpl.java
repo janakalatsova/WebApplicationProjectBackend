@@ -1,28 +1,23 @@
 package ee.taltech.iti0302.learning.service;
 
-import ee.taltech.iti0302.learning.controller.dto.CreateRequest;
-import ee.taltech.iti0302.learning.controller.dto.UserDto;
+import ee.taltech.iti0302.learning.repository.dto.CreateRequest;
+import ee.taltech.iti0302.learning.repository.dto.UserDto;
 import ee.taltech.iti0302.learning.repository.UserEntity;
 import ee.taltech.iti0302.learning.repository.UserRepository;
-import ee.taltech.iti0302.learning.service.mapper.UserMapper;
+import ee.taltech.iti0302.learning.repository.mapper.UserMapper;
 import jakarta.persistence.EntityNotFoundException;
-import org.springframework.http.HttpStatus;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.StreamSupport;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-
-    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper) {
-        this.userRepository = userRepository;
-        this.userMapper = userMapper;
-    }
 
     @Override
     public UserDto createUser(CreateRequest createRequest) {
@@ -32,12 +27,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserDto> getAllUser(Optional<String> lastName) {
-        final Iterable<UserEntity> userEntityList = userRepository.findAll();
-        final List<UserEntity> filteredUsersEntity = StreamSupport.stream(userEntityList.spliterator(), false)
-                .filter(student -> lastName.isEmpty())
-                .toList();
-        return filteredUsersEntity.stream().map(userMapper::toUserDto).toList();
+    public List<UserDto> getAllUser(Optional<String> role) {
+        return userMapper.toUserDtoList(userRepository.findAll().stream()
+                .filter(user -> role.map(optionalRole -> user.getRole().equals(optionalRole)).orElse(true))
+                .toList());
     }
 
     @Override
@@ -51,18 +44,15 @@ public class UserServiceImpl implements UserService {
         final UserEntity userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
         userEntity.setFirstName(userDto.getFirstName());
         userEntity.setLastName(userDto.getLastName());
-        userEntity.setEmail(userDto.getEmail());
-        final UserEntity updatedStudentEntity = userRepository.save(userEntity);
-        return userMapper.toUserDto(updatedStudentEntity);
+
+        userRepository.save(userEntity);
+        return userMapper.toUserDto(userEntity);
     }
 
     @Override
-    public ResponseStatusException deleteUser(long id) {
-        final boolean exists = userRepository.existsById(id);
-        if (!exists) {
-            return new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
-        userRepository.deleteById(id);
-        return new ResponseStatusException(HttpStatus.NO_CONTENT);
+    public void deleteUser(long id) {
+        final UserEntity foundUser = userRepository.findById(id)
+                .orElseThrow();
+        userRepository.delete(foundUser);
     }
 }
