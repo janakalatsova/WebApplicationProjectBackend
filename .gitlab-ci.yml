@@ -1,7 +1,7 @@
 stages:
-  -build
-  -dockerize
-  -deploy
+  - build
+  - dockerize
+  - deploy
 variables:
   DOCKER_REGISTRY: docker.io
   DOCKER_IMAGE: helianne/iti0302-backend
@@ -13,7 +13,7 @@ build:
     - ./gradlew clean build
   artifacts:
     paths:
-      -build/libs/*.jar
+      - build/libs/*.jar
 dockerize:
   stage: dockerize
   image: docker:latest
