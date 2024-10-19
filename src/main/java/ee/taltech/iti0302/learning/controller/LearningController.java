@@ -24,6 +24,11 @@ public class LearningController {
         this.userService = userService;
     }
 
+    @GetMapping("hello")
+    public String hello() {
+        return "hello";
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UserDto createUser(@RequestBody CreateRequest createRequest) {
