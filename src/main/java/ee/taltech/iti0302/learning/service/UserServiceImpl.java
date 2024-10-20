@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
 
 @Service
 @RequiredArgsConstructor
@@ -20,10 +19,14 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
 
     @Override
-    public UserDto createUser(CreateRequest createRequest) {
-        final UserEntity userEntity = userMapper.toUserEntity(createRequest);
-        final UserEntity user = userRepository.save(userEntity);
-        return userMapper.toUserDto(user);
+    public UserDto createUser(UserDto user) {
+        UserEntity userEntity = new UserEntity();
+        userEntity.setName(user.getName());
+        userEntity.setPassword(user.getPassword());
+        userEntity.setEmail(user.getEmail());
+        userEntity.setRole(user.getRole());
+        userRepository.save(userEntity);
+        return userMapper.toUserDto(userEntity);
     }
 
     @Override
@@ -42,8 +45,8 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto updateUser(long id, UserDto userDto) {
         final UserEntity userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
-        userEntity.setFirstName(userDto.getFirstName());
-        userEntity.setLastName(userDto.getLastName());
+        userEntity.setName(userDto.getName());
+        userEntity.setPassword(userDto.getPassword());
 
         userRepository.save(userEntity);
         return userMapper.toUserDto(userEntity);

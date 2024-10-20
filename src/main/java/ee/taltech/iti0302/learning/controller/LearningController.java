@@ -31,13 +31,13 @@ public class LearningController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserDto createUser(@RequestBody CreateRequest createRequest) {
-        return userService.createUser(createRequest);
+    public UserDto createUser(@RequestBody UserDto user) {
+        return userService.createUser(user);
     }
 
     @GetMapping
-    public List<UserDto> getAllUser(@RequestParam Optional<String> lastName) {
-        return userService.getAllUser(lastName);
+    public List<UserDto> getAllUser(@RequestParam Optional<String> role) {
+        return userService.getAllUser(role);
     }
 
     @GetMapping("/{id}")
