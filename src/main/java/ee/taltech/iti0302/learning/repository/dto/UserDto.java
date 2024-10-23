@@ -4,9 +4,9 @@ import lombok.Data;
 
 @Data
 public class UserDto {
-    private long id;
-    private String firstName;
-    private String lastName;
+    private long userId;
+    private String name;
     private String email;
+    private String password;
     private String role;
 }

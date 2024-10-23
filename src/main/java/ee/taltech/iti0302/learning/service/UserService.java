@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
-    UserDto createUser(CreateRequest createRequest);
-    List<UserDto> getAllUser(Optional<String> lastName);
-    UserDto getUserById(long id);
-    UserDto updateUser(long id, UserDto userDto);
-    void deleteUser(long id);
+    UserDto createUser(UserDto userDto);
+    List<UserDto> getAllUser(Optional<String> role);
+    UserDto getUserById(long userId);
+    UserDto updateUser(long userId, UserDto userDto);
+    void deleteUser(long userId);
 }
