@@ -5,10 +5,9 @@ The website serves as a platform where users can exchange knowledge and skills i
 
 ## Table of Contents
 - [Requirements](#requirements)
-- [Building the Application](#building-the-application)
 - [Running the Application](#running-the-application)
-- [Running with Docker](#running-with-docker)
-  - [Build Docker Image](#build-docker-image)
+- [Building the Application](#build-the-application-locally)
+- [Running with Docker](#running-with-docker-compose)
 
 ## Requirements
 Make sure you have the following installed:
@@ -42,7 +41,7 @@ To run the application using Gradle:
 The application will start by default on http://localhost:8080.
 
 
-## Running with Docker Compose
+### Running with Docker Compose
 ```bash
 docker compose up -d
 ```
