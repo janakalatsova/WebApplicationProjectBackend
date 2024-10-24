@@ -42,7 +42,7 @@ To run the application using Gradle:
 The application will start by default on http://localhost:8080.
 
 
-##Running with Docker Compose
+## Running with Docker Compose
 ```bash
 docker compose up -d
 ```
