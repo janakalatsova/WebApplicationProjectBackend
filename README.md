@@ -41,7 +41,14 @@ To run the application using Gradle:
 The application will start by default on http://localhost:8080.
 
 
-### Running with Docker Compose
+### Running with Docker
+First, build docker image:
 ```bash
-docker compose up -d
+docker build -t "docker-image" .
 ```
+
+Then run the docker image:
+```bash
+docker run "docker-image"
+```
+
