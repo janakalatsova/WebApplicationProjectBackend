@@ -1,6 +1,7 @@
-package ee.taltech.iti0302.learning.repository;
+package ee.taltech.iti0302.learning.repository.entity;
 
 import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,8 +11,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "users")
-public class UserEntity {
-    @Column(name = "userId", nullable = false)
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long userId;
@@ -23,4 +23,6 @@ public class UserEntity {
     private String password;
     @Column(name = "role", nullable = false)
     private String role;
+    //TODO lessons? one to many?
+    //TODO enums for role?
 }
