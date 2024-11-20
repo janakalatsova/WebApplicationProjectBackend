@@ -4,28 +4,95 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="2024-11-10-drop-users-table" author="heli-anne-kotkas">
-        <dropTable tableName="users"/>
-    </changeSet>
-    <changeSet id="2024-11-10-drop-courses-table" author="heli-anne-kotkas">
-        <dropTable tableName="courses"/>
-    </changeSet>
-
-    <changeSet id="2024-19-10-create-users-table" author="heli-anne kotkas">
-        <createTable tableName="users">
-            <column name="userId" type="bigserial">
+    <changeSet id="2024-11-14-create-courses-table" author="heli-anne kotkas">
+        <createTable tableName="courses">
+            <column name="course_id" type="bigserial">
                 <constraints primaryKey="true"/>
             </column>
-            <column name="name" type="varchar(250)">
+            <column name="name" type="varchar(255)">
                 <constraints nullable="false"/>
             </column>
-            <column name="email" type="varchar(250)">
+            <column name="description" type="varchar(255)">
                 <constraints nullable="false"/>
             </column>
-            <column name="password" type="varchar(250)">
+            <column name="author_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_courses_users" references="users(user_id)"/>
+            </column>
+            <column name="category" type="varchar(255)">
                 <constraints nullable="false"/>
             </column>
-            <column name="role" type="varchar(250)">
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2024-11-14-create-timetable-table" author="heli-anne kotkas">
+        <createTable tableName="timetable">
+            <column name="timetable_id" type="bigserial">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="course_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_timetable_courses" references="courses(course_id)"/>
+            </column>
+            <column name="start" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2024-11-14-create-course-participation-table" author="heli-anne kotkas">
+        <createTable tableName="course_participation">
+            <column name="course_participation_id" type="bigserial">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="course_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_course_participation_courses" references="courses(course_id)"/>
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_course_participation_users" references="users(user_id)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2024-11-14-create-notifications-table" author="heli-anne kotkas">
+        <createTable tableName="notifications">
+            <column name="notification_id" type="bigserial">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_notification_users" references="users(user_id)"/>
+            </column>
+            <column name="message" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2024-11-14-create-feedback-table" author="heli-anne kotkas">
+        <createTable tableName="feedback">
+            <column name="feedback_id" type="bigserial">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="course_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_feedbacks_courses" references="courses(course_id)"/>
+            </column>
+            <column name="student_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_feedbacks_users" references="users(user_id)"/>
+            </column>
+            <column name="feedback_text" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rating" type="tinyint">
                 <constraints nullable="false"/>
             </column>
         </createTable>

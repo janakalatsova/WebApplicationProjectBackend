@@ -1,8 +1,8 @@
 package ee.taltech.iti0302.learning.controller;
 
 import ee.taltech.iti0302.learning.repository.dto.UserDto;
-import ee.taltech.iti0302.learning.repository.dto.UserRequest;
 import ee.taltech.iti0302.learning.service.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,18 +14,13 @@ import static org.springframework.http.HttpStatus.*;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/users")
-public class LearningController {
+@Tag(name = "Users", description = "User management APIs")
+public class UserController {
     private final UserService userService;
 
     @GetMapping("/wow/hello")
     public String hello() {
         return "hello world!";
-    }
-
-    @PostMapping
-    @ResponseStatus(CREATED)
-    public UserDto createUser(@RequestBody UserRequest user) {
-        return userService.createUser(user);
     }
 
     @GetMapping
