@@ -69,10 +69,11 @@ public class CourseService {
         return PageResponse.of(bookPage.map(courseMapper::toDtoFromEntity));
     }
 
-    public CourseDto updateCourse(long id, CourseDto courseDto) {
+    public CourseDto updateCourse(long id, CourseRequest courseDto) {
         final Course courseEntity = courseRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(COURSE_NOT_FOUND));
         courseEntity.setName(courseDto.getName());
-
+        courseEntity.setCategory(courseDto.getCategory());
+        courseEntity.setDescription(courseDto.getDescription());
         courseRepository.save(courseEntity);
         return courseMapper.toDtoFromEntity(courseEntity);
     }

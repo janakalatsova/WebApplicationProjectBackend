@@ -38,6 +38,7 @@ public class CourseController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('TEACHER')")
     public CourseDto getCourseById(@PathVariable long id) {
         log.info("Request received to get course with ID: {}", id);
         CourseDto course = courseService.getCourseById(id);
@@ -46,6 +47,7 @@ public class CourseController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('TEACHER')")
     public List<CourseDto> getAllCourse(@RequestParam Optional<String> category) {
         log.info("Request received to get all courses. Category filter: {}", category.orElse("None"));
         List<CourseDto> courses = courseService.getAllCourse(category);
@@ -63,7 +65,8 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
-    public CourseDto updateCourse(@PathVariable long id, @RequestBody CourseDto courseDto) {
+    @PreAuthorize("hasAnyAuthority('TEACHER')")
+    public CourseDto updateCourse(@PathVariable long id, @RequestBody CourseRequest courseDto) {
         log.info("Request received to update course with ID: {}. New data: {}", id, courseDto);
         CourseDto updatedCourse = courseService.updateCourse(id, courseDto);
         log.info("Course updated successfully with ID: {}", updatedCourse.getId());
@@ -72,6 +75,7 @@ public class CourseController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(NO_CONTENT)
+    @PreAuthorize("hasAnyAuthority('TEACHER')")
     public void deleteCourse(@PathVariable long id) {
         log.info("Request received to delete course with ID: {}", id);
         courseService.deleteCourse(id);
