@@ -8,6 +8,5 @@ import lombok.Setter;
 public class CourseRequest {
     private String name;
     private String description;
-    private UserDto author;
     private String category;
 }

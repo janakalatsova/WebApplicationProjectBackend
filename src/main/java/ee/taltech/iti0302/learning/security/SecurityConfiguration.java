@@ -29,9 +29,10 @@ public class SecurityConfiguration {
                         sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "public/login").permitAll()
-                        .requestMatchers("public/register").permitAll()
-                        .requestMatchers("public/swagger-config").permitAll()
+                        .requestMatchers(HttpMethod.POST, "api/public/login").permitAll()
+                        .requestMatchers("api/public/register").permitAll()
+                        .requestMatchers("swagger-ui/**").permitAll()
+                        .requestMatchers("v3/api-docs/**").permitAll()
                        // .requestMatchers("hello").hasAuthority("TEACHER")
                         .anyRequest().authenticated()
                 ).addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);

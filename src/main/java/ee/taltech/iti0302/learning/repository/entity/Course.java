@@ -12,6 +12,7 @@ import lombok.Setter;
 @Table(name = "courses")
 public class Course {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "course_id", nullable = false)
     private Long id;
 

@@ -14,6 +14,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+    public static final String USER_NOT_FOUND = "User not found";
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
@@ -25,12 +26,12 @@ public class UserService {
     }
 
     public UserDto getUserById(long id) {
-        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
+        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));
         return userMapper.toUserDto(userEntity);
     }
 
     public UserDto updateUser(long id, UserDto userDto) {
-        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
+        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));
         userEntity.setName(userDto.getName());
         userEntity.setPassword(userDto.getPassword());
 
@@ -40,7 +41,7 @@ public class UserService {
 
     public void deleteUser(long id) {
         final User foundUser = userRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+                .orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));
         userRepository.delete(foundUser);
     }
 }
