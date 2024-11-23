@@ -3,12 +3,6 @@
 ## Overview
 The website serves as a platform where users can exchange knowledge and skills in various fields (programming, design, cooking, languages, sports, etc.). Users can offer lessons, workshops, or masterclasses, and other users can participate, leave feedback, and provide suggestions for improvement.
 
-## Table of Contents
-- [Requirements](#requirements)
-- [Running the Application](#running-the-application)
-- [Building the Application](#build-the-application-locally)
-- [Running with Docker](#running-with-docker-compose)
-
 ## Requirements
 Make sure you have the following installed:
 - [Java 21+](https://openjdk.java.net/)
@@ -31,24 +25,27 @@ To build the application using Gradle:
 ./gradlew clean build
 ```
 
-### 3. Run the Application Locally
+### 3. Start Database
+To start the database use these commands:
+```bash
+cd Database/postgres
+docker compose up
+```
+
+### 4. Run the Application Locally
 To run the application using Gradle:
 
 ```bash
 ./gradlew bootRun
 ```
 
+Or run with docker:
+```bash
+cd Database
+docker compose up
+```
+
 The application will start by default on http://localhost:8080.
 
-
-### Running with Docker
-First, build docker image:
-```bash
-docker build -t "docker-image" .
-```
-
-Then run the docker image:
-```bash
-docker run "docker-image"
-```
-
+## OpenAPI documentation
+Access from here: http://localhost:8080/swagger-ui/index.html
