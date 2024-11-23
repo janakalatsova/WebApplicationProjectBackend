@@ -53,7 +53,6 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                 .getPayload();
     }
 
-    //TODO differnet roles teacher/student/admin?
     private Authentication buildAuthToken(Claims tokenBody) {
         return new UsernamePasswordAuthenticationToken(
                 tokenBody.getSubject(), null, List.of(new SimpleGrantedAuthority(String.valueOf(tokenBody.get("role"))))
