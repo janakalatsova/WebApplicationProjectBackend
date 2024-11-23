@@ -3,7 +3,15 @@ package ee.taltech.iti0302.learning.controller;
 import ee.taltech.iti0302.learning.repository.dto.CourseParticipationDto;
 import ee.taltech.iti0302.learning.repository.dto.CourseParticipationRequest;
 import ee.taltech.iti0302.learning.service.CourseParticipationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.HttpStatus.CREATED;
@@ -11,12 +19,32 @@ import static org.springframework.http.HttpStatus.CREATED;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/course_participation")
+@Slf4j
+@Tag(name = "Course Participation", description = "Endpoints for managing course participation, including creating participation entries.")
 public class CourseParticipationController {
+
     private final CourseParticipationService courseParticipationService;
 
+    @Operation(
+            summary = "Create a new course participation",
+            description = "Allows a user to participate in a course by providing necessary participation details."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Course participation created successfully",
+                    content = @Content(schema = @Schema(implementation = CourseParticipationDto.class))),
+            @ApiResponse(responseCode = "400", description = "Invalid request format",
+                    content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error",
+                    content = @Content)
+    })
     @PostMapping
     @ResponseStatus(CREATED)
-    public CourseParticipationDto createCourseParticipation(@RequestBody CourseParticipationRequest request) {
-        return courseParticipationService.createCourseParticipation(request);
+    public CourseParticipationDto createCourseParticipation(
+            @Parameter(description = "Details for creating course participation", required = true)
+            @RequestBody CourseParticipationRequest request) {
+        log.info("Request received to create course participation: {}", request);
+        CourseParticipationDto createdParticipation = courseParticipationService.createCourseParticipation(request);
+        log.info("Course participation created successfully with ID: {}", createdParticipation.getId());
+        return createdParticipation;
     }
 }
