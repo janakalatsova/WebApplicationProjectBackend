@@ -23,6 +23,4 @@ public class User {
     private String password;
     @Column(name = "role", nullable = false)
     private String role;
-    //TODO lessons? one to many?
-    //TODO enums for role?
 }

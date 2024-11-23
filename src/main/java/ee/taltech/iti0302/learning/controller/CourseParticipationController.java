@@ -12,7 +12,7 @@ import static org.springframework.http.HttpStatus.CREATED;
 @RestController
 @RequestMapping("/api/course_participation")
 public class CourseParticipationController {
-    private CourseParticipationService courseParticipationService;
+    private final CourseParticipationService courseParticipationService;
 
     @PostMapping
     @ResponseStatus(CREATED)

@@ -16,7 +16,7 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("public")
+@RequestMapping("/api/public")
 @Slf4j
 public class LoginController {
     private final LoginService loginService;
@@ -33,9 +33,9 @@ public class LoginController {
         log.info("User created");
         return loginService.createUser(user);
     }
-
     @PostMapping("login")
     public LoginResponseDto login(@RequestBody LoginRequest request) {
+        log.info("User logged in");
         return loginService.login(request);
     }
 }
