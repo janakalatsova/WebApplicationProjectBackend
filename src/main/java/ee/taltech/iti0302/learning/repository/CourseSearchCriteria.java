@@ -20,7 +20,7 @@ public class CourseSearchCriteria {
     private Integer page;
     @Min(1) @Max(100)
     private Integer size;
-    @Pattern(regexp = "id|name|author|category")
+    @Pattern(regexp = "category")
     private String sortBy;
     @Pattern(regexp = "ASC|DESC", flags = CASE_INSENSITIVE)
     private String sortDirection;

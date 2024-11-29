@@ -2,9 +2,7 @@ package ee.taltech.iti0302.learning.controller;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.security.access.method.P;
 
 import java.util.List;
 
