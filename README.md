@@ -45,6 +45,9 @@ docker compose up
 
 ### 4. Run the Application Locally
 Before running application, quit from Database folder.
+```bash
+cd ../..
+```
 
 Make sure that application properties are configured correctly.
 
@@ -52,9 +55,6 @@ If running with gradle, datasource url should be jdbc:postgresql://localhost/pos
 
 If running with docker, datasource url should be jdbc:postgresql://host.docker.internal/postgres (application.properties in Database directory)
 
-```bash
-cd ../..
-```
 To run the application using Gradle:
 
 ```bash
