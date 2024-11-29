@@ -36,7 +36,7 @@ To build the application using Gradle:
 ```
 
 ### 3. Start Database
-Before starting dababase, make sure that docker is running.
+Before starting dababase, make sure that docker is running.\
 To start the database use these commands:
 ```bash
 cd Database/postgres
