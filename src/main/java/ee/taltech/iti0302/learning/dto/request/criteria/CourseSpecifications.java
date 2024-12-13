@@ -1,6 +1,6 @@
-package ee.taltech.iti0302.learning.repository;
+package ee.taltech.iti0302.learning.dto.request.criteria;
 
-import ee.taltech.iti0302.learning.repository.entity.Course;
+import ee.taltech.iti0302.learning.entity.Course;
 import org.springframework.data.jpa.domain.Specification;
 
 public class CourseSpecifications {

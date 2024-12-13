@@ -1,8 +1,8 @@
-package ee.taltech.iti0302.learning.repository.mapper;
+package ee.taltech.iti0302.learning.mapper;
 
-import ee.taltech.iti0302.learning.repository.entity.User;
-import ee.taltech.iti0302.learning.repository.dto.UserDto;
-import ee.taltech.iti0302.learning.repository.dto.UserRequest;
+import ee.taltech.iti0302.learning.entity.User;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
+import ee.taltech.iti0302.learning.dto.request.UserRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 

@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.learning.security;
+package ee.taltech.iti0302.learning.config;
 
 import io.jsonwebtoken.Jwts;
 import org.springframework.context.annotation.Bean;

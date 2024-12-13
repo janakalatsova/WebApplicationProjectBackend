@@ -1,5 +1,7 @@
-package ee.taltech.iti0302.learning.repository.dto;
+package ee.taltech.iti0302.learning.dto.request;
 
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;

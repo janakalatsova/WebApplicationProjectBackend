@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.learning.repository;
+package ee.taltech.iti0302.learning.dto.request.criteria;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

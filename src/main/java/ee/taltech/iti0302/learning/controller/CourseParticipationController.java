@@ -1,7 +1,7 @@
 package ee.taltech.iti0302.learning.controller;
 
-import ee.taltech.iti0302.learning.repository.dto.CourseParticipationDto;
-import ee.taltech.iti0302.learning.repository.dto.CourseParticipationRequest;
+import ee.taltech.iti0302.learning.dto.response.CourseParticipationDto;
+import ee.taltech.iti0302.learning.dto.request.CourseParticipationRequest;
 import ee.taltech.iti0302.learning.service.CourseParticipationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

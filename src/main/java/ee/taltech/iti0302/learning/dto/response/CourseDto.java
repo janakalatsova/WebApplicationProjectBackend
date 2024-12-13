@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.learning.repository.dto;
+package ee.taltech.iti0302.learning.dto.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Size;
@@ -11,7 +11,6 @@ public class CourseDto {
     private Long id;
 
     @Schema(description = "The name of the course", maxLength = 100, example = "Introduction to Programming")
-    @Size(max = 100, message = "Name should not exceed 100 characters")
     private String name;
 
     @Schema(description = "A brief description of the course", example = "This course covers the basics of programming using Java.")

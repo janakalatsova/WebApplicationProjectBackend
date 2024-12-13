@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.learning.security;
+package ee.taltech.iti0302.learning.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

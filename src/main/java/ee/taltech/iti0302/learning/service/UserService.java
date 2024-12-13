@@ -1,9 +1,9 @@
 package ee.taltech.iti0302.learning.service;
 
-import ee.taltech.iti0302.learning.repository.dto.UserDto;
-import ee.taltech.iti0302.learning.repository.entity.User;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
+import ee.taltech.iti0302.learning.entity.User;
 import ee.taltech.iti0302.learning.repository.UserRepository;
-import ee.taltech.iti0302.learning.repository.mapper.UserMapper;
+import ee.taltech.iti0302.learning.mapper.UserMapper;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

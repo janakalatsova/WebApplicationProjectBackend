@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.learning.repository.entity;
+package ee.taltech.iti0302.learning.entity;
 
 import jakarta.persistence.*;
 
