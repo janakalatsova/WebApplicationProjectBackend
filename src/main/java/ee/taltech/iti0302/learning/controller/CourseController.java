@@ -43,7 +43,6 @@ public class CourseController {
             Principal principal,
             @RequestBody @Valid CourseRequest course) {
         log.info("Request received to create a new course: {}", course);
-        principal.getName();
         CourseDto createdCourse = courseService.createCourse(course, principal.getName());
         log.info("Course created successfully with ID: {}", createdCourse.getId());
         return createdCourse;

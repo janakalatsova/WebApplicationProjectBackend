@@ -12,10 +12,11 @@ import java.time.Instant;
 @Table(name = "notifications")
 public class Notification {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "notification_id", nullable = false)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.REMOVE)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
@@ -27,5 +28,4 @@ public class Notification {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
-
 }

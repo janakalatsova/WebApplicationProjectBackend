@@ -15,7 +15,7 @@ public class Timetable {
     @Column(name = "timetable_id", nullable = false)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.REMOVE)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
