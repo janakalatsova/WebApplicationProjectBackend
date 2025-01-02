@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="2024-12-22-update-cascades-feedback-course" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="feedback" constraintName="fk_feedbacks_courses"/>
+        <addForeignKeyConstraint baseTableName="feedback"
+                                 baseColumnNames="course_id"
+                                 constraintName="fk_feedbacks_courses"
+                                 referencedTableName="courses"
+                                 referencedColumnNames="course_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+    <changeSet id="2024-12-22-update-cascades-feedback-user" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="feedback" constraintName="fk_feedbacks_users"/>
+        <addForeignKeyConstraint baseTableName="feedback"
+                                 baseColumnNames="student_id"
+                                 constraintName="fk_feedbacks_users"
+                                 referencedTableName="users"
+                                 referencedColumnNames="user_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="2024-12-22-update-cascades-course-participation" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="course_participation" constraintName="fk_course_participation_courses"/>
+        <addForeignKeyConstraint baseTableName="course_participation"
+                                 baseColumnNames="course_id"
+                                 constraintName="fk_course_participation_courses"
+                                 referencedTableName="courses"
+                                 referencedColumnNames="course_id"
+                                 onDelete="CASCADE"/>
+
+        <dropForeignKeyConstraint baseTableName="course_participation" constraintName="fk_course_participation_users"/>
+        <addForeignKeyConstraint baseTableName="course_participation"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_course_participation_users"
+                                 referencedTableName="users"
+                                 referencedColumnNames="user_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="2024-12-22-update-cascades-notifications" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="notifications" constraintName="fk_notification_users"/>
+        <addForeignKeyConstraint baseTableName="notifications"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_notification_users"
+                                 referencedTableName="users"
+                                 referencedColumnNames="user_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+    <changeSet id="2024-12-22-update-cascades-timetable" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="timetable" constraintName="fk_timetable_courses"/>
+        <addForeignKeyConstraint baseTableName="timetable"
+                                 baseColumnNames="course_id"
+                                 constraintName="fk_timetable_courses"
+                                 referencedTableName="courses"
+                                 referencedColumnNames="course_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

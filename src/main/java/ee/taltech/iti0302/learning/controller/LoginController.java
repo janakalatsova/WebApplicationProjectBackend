@@ -1,15 +1,16 @@
 package ee.taltech.iti0302.learning.controller;
 
-import ee.taltech.iti0302.learning.repository.dto.LoginRequest;
-import ee.taltech.iti0302.learning.repository.dto.LoginResponseDto;
-import ee.taltech.iti0302.learning.repository.dto.UserDto;
-import ee.taltech.iti0302.learning.repository.dto.UserRequest;
+import ee.taltech.iti0302.learning.dto.request.LoginRequest;
+import ee.taltech.iti0302.learning.dto.response.LoginResponseDto;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
+import ee.taltech.iti0302.learning.dto.request.UserRequest;
 import ee.taltech.iti0302.learning.service.LoginService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -38,6 +39,7 @@ public class LoginController {
     @ResponseStatus(CREATED)
     public UserDto createUser(
             @Parameter(description = "Details of the user to be created", required = true)
+            @Valid
             @RequestBody UserRequest user) {
         log.info("User created");
         return loginService.createUser(user);
@@ -55,6 +57,7 @@ public class LoginController {
     @PostMapping("login")
     public LoginResponseDto login(
             @Parameter(description = "Login request containing username and password", required = true)
+            @Valid
             @RequestBody LoginRequest request) {
         log.info("User logged in");
         return loginService.login(request);

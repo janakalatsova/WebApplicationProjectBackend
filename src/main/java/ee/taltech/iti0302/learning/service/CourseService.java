@@ -2,14 +2,14 @@ package ee.taltech.iti0302.learning.service;
 
 import ee.taltech.iti0302.learning.controller.PageResponse;
 import ee.taltech.iti0302.learning.repository.CourseRepository;
-import ee.taltech.iti0302.learning.repository.CourseSearchCriteria;
-import ee.taltech.iti0302.learning.repository.CourseSpecifications;
+import ee.taltech.iti0302.learning.dto.request.criteria.CourseSearchCriteria;
+import ee.taltech.iti0302.learning.dto.request.criteria.CourseSpecifications;
 import ee.taltech.iti0302.learning.repository.UserRepository;
-import ee.taltech.iti0302.learning.repository.dto.CourseDto;
-import ee.taltech.iti0302.learning.repository.dto.CourseRequest;
-import ee.taltech.iti0302.learning.repository.entity.Course;
-import ee.taltech.iti0302.learning.repository.entity.User;
-import ee.taltech.iti0302.learning.repository.mapper.CourseMapper;
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
+import ee.taltech.iti0302.learning.dto.request.CourseRequest;
+import ee.taltech.iti0302.learning.entity.Course;
+import ee.taltech.iti0302.learning.entity.User;
+import ee.taltech.iti0302.learning.mapper.CourseMapper;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,7 @@ public class CourseService {
     private final UserRepository userRepository;
 
     public CourseDto createCourse(CourseRequest courseRequest, String email) {
-        User teacher = userRepository.findFirstByEmail(email).orElseThrow(() -> new EntityNotFoundException("Teacher not found"));
+        User teacher = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("Teacher not found"));
         Course courseEntity = courseMapper.toEntityFromRequest(courseRequest);
         courseEntity.setAuthor(teacher);
         courseRepository.save(courseEntity);

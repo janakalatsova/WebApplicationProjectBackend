@@ -1,6 +1,6 @@
 package ee.taltech.iti0302.learning.controller;
 
-import ee.taltech.iti0302.learning.repository.dto.UserDto;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
 import ee.taltech.iti0302.learning.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

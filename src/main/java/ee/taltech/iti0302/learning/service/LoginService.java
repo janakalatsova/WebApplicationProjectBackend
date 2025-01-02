@@ -1,12 +1,12 @@
 package ee.taltech.iti0302.learning.service;
 
 import ee.taltech.iti0302.learning.repository.UserRepository;
-import ee.taltech.iti0302.learning.repository.dto.LoginRequest;
-import ee.taltech.iti0302.learning.repository.dto.LoginResponseDto;
-import ee.taltech.iti0302.learning.repository.dto.UserDto;
-import ee.taltech.iti0302.learning.repository.dto.UserRequest;
-import ee.taltech.iti0302.learning.repository.entity.User;
-import ee.taltech.iti0302.learning.repository.mapper.UserMapper;
+import ee.taltech.iti0302.learning.dto.request.LoginRequest;
+import ee.taltech.iti0302.learning.dto.response.LoginResponseDto;
+import ee.taltech.iti0302.learning.dto.response.UserDto;
+import ee.taltech.iti0302.learning.dto.request.UserRequest;
+import ee.taltech.iti0302.learning.entity.User;
+import ee.taltech.iti0302.learning.mapper.UserMapper;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -34,7 +34,7 @@ public class LoginService {
     }
 
     public LoginResponseDto login(LoginRequest request) {
-        User user = userRepository.findFirstByEmail(request.getEmail()).orElseThrow(() -> new EntityNotFoundException("User not found"));
+        User user = userRepository.findByEmail(request.getEmail()).orElseThrow(() -> new EntityNotFoundException("User not found"));
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new BadCredentialsException("Invalid password");
         }

@@ -1,8 +1,8 @@
 package ee.taltech.iti0302.learning.controller;
 
-import ee.taltech.iti0302.learning.repository.CourseSearchCriteria;
-import ee.taltech.iti0302.learning.repository.dto.CourseDto;
-import ee.taltech.iti0302.learning.repository.dto.CourseRequest;
+import ee.taltech.iti0302.learning.dto.request.criteria.CourseSearchCriteria;
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
+import ee.taltech.iti0302.learning.dto.request.CourseRequest;
 import ee.taltech.iti0302.learning.service.CourseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -43,7 +43,6 @@ public class CourseController {
             Principal principal,
             @RequestBody @Valid CourseRequest course) {
         log.info("Request received to create a new course: {}", course);
-        principal.getName();
         CourseDto createdCourse = courseService.createCourse(course, principal.getName());
         log.info("Course created successfully with ID: {}", createdCourse.getId());
         return createdCourse;
