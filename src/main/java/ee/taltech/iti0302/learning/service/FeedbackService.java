@@ -29,6 +29,7 @@ public class FeedbackService {
     private final UserRepository userRepository;
     private final CourseRepository courseRepository;
     private final FeedbackMapper feedbackMapper;
+    private final NotificationService notificationService;
 
     public FeedbackDto createFeedback(FeedbackRequest feedbackRequest, String email, long courseId) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found"));
@@ -39,6 +40,10 @@ public class FeedbackService {
         feedback.setCourse(course);
 
         feedbackRepository.save(feedback);
+
+        String message = "Student " + user.getName() + " has left feedback on your course \"" + course.getName() + "\".";
+        notificationService.createNotification(message, course.getAuthor().getUserId());
+
         return feedbackMapper.toDtoFromEntity(feedback);
     }
     public List<FeedbackDto> findFeedbacks(long courseId){

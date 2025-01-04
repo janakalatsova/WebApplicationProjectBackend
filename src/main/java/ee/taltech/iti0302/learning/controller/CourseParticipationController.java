@@ -1,7 +1,6 @@
 package ee.taltech.iti0302.learning.controller;
 
 import ee.taltech.iti0302.learning.dto.response.CourseParticipationDto;
-import ee.taltech.iti0302.learning.dto.request.CourseParticipationRequest;
 import ee.taltech.iti0302.learning.service.CourseParticipationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -12,7 +11,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
 
 import static org.springframework.http.HttpStatus.CREATED;
 
@@ -37,13 +39,14 @@ public class CourseParticipationController {
             @ApiResponse(responseCode = "500", description = "Internal server error",
                     content = @Content)
     })
-    @PostMapping
+    @PostMapping("courseId")
     @ResponseStatus(CREATED)
-    public CourseParticipationDto createCourseParticipation(
+    @PreAuthorize("hasAnyAuthority('STUDENT')")
+    public CourseParticipationDto createCourseParticipation(Principal principal,
             @Parameter(description = "Details for creating course participation", required = true)
-            @RequestBody CourseParticipationRequest request) {
-        log.info("Request received to create course participation: {}", request);
-        CourseParticipationDto createdParticipation = courseParticipationService.createCourseParticipation(request);
+            @PathVariable long courseId) {
+        log.info("Request received to create course participation to course with ID: {}", courseId);
+        CourseParticipationDto createdParticipation = courseParticipationService.createCourseParticipation(principal.getName(), courseId);
         log.info("Course participation created successfully with ID: {}", createdParticipation.getId());
         return createdParticipation;
     }
