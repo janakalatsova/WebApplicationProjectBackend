@@ -25,11 +25,16 @@ public class LoginService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final SecretKey key;
+    private final NotificationService notificationService;
 
     public UserDto createUser(UserRequest user) {
         User userEntity = userMapper.toEntityFromRequest(user);
         userEntity.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(userEntity);
+
+        String message = "Hello " + user.getName() + "! Thank you, for joining LearningWeb. This website is in progress so if you find any bugs, let the developers know.";
+        notificationService.createNotification(message, userEntity.getUserId());
+
         return userMapper.toUserDto(userEntity);
     }
 
