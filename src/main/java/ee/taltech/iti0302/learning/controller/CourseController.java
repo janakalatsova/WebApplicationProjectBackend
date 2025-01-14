@@ -57,7 +57,7 @@ public class CourseController {
             }
     )
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('TEACHER')")
+    @PreAuthorize("hasAnyAuthority('TEACHER', 'STUDENT')")
     public CourseDto getCourseById(
             @Parameter(description = "ID of the course to retrieve", example = "1")
             @PathVariable long id) {
@@ -75,7 +75,7 @@ public class CourseController {
             }
     )
     @GetMapping
-    @PreAuthorize("hasAnyAuthority('TEACHER')")
+    @PreAuthorize("hasAnyAuthority('TEACHER', 'STUDENT')")
     public List<CourseDto> getAllCourse(
             @Parameter(description = "Optional filter for course category", example = "Math")
             @RequestParam Optional<String> category) {
@@ -93,7 +93,7 @@ public class CourseController {
             }
     )
     @GetMapping("filter")
-    @PreAuthorize("hasAnyAuthority('TEACHER')")
+    @PreAuthorize("hasAnyAuthority('TEACHER', 'STUDENT')")
     public PageResponse<CourseDto> findCourses(
             @Parameter(description = "Search criteria for filtering courses")
             @Valid @ModelAttribute CourseSearchCriteria criteria) {
