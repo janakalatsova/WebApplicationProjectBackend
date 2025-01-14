@@ -35,6 +35,7 @@ public class UserController {
             @ApiResponse(responseCode = "400", description = "Invalid role filter")
     })
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('STUDENT')")
     public List<UserDto> getAllUser(
             @Parameter(description = "Role filter to retrieve users by role")
             @RequestParam Optional<String> role) {
@@ -53,6 +54,7 @@ public class UserController {
             @ApiResponse(responseCode = "404", description = "User not found")
     })
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('STUDENT')")
     public UserDto getUserById(
             @Parameter(description = "ID of the user to retrieve", required = true)
             @PathVariable long id) {
