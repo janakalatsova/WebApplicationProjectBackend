@@ -133,7 +133,7 @@ public class CourseController {
     )
     @DeleteMapping("/{id}")
     @ResponseStatus(NO_CONTENT)
-    @PreAuthorize("hasAnyAuthority('TEACHER')")
+    @PreAuthorize("hasAnyAuthority('TEACHER', 'ADMIN')")
     public void deleteCourse(
             @Parameter(description = "ID of the course to delete", example = "1")
             @PathVariable long id) {
