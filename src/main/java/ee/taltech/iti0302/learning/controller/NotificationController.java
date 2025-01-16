@@ -27,7 +27,7 @@ public class NotificationController {
 
     @PutMapping("{notificationId}")
     @PreAuthorize("hasAnyAuthority('STUDENT')")
-    public void getAllCoursesByUser(@PathVariable long notificationId) {
+    public void readNotification(@PathVariable long notificationId) {
         notificationService.readNotification(notificationId);
     }
 }
