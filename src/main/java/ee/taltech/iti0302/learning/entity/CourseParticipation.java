@@ -10,6 +10,7 @@ import lombok.Setter;
 @Table(name = "course_participation")
 public class CourseParticipation {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "course_participation_id", nullable = false)
     private Long id;
 
