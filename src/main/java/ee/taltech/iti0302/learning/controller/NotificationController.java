@@ -1,12 +1,15 @@
 package ee.taltech.iti0302.learning.controller;
 
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
 import ee.taltech.iti0302.learning.dto.response.NotificationDto;
 import ee.taltech.iti0302.learning.service.NotificationService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -20,5 +23,11 @@ public class NotificationController {
     @GetMapping("/{userId}")
     public List<NotificationDto> getUsersNotifications(@PathVariable long userId) {
         return notificationService.getUsersNotifications(userId);
+    }
+
+    @PutMapping("{notificationId}")
+    @PreAuthorize("hasAnyAuthority('STUDENT')")
+    public void getAllCoursesByUser(@PathVariable long notificationId) {
+        notificationService.readNotification(notificationId);
     }
 }

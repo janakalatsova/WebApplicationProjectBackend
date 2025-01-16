@@ -33,9 +33,4 @@ public class FeedbackController {
         log.info("Retrieved feedbacks");
         return feedbacks;
     }
-
-    @PutMapping("{courseId}")
-    public FeedbackDto updateFeedback(@PathVariable long courseId) {
-        return null;
-    }
 }

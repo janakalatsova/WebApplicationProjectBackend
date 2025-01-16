@@ -1,5 +1,6 @@
 package ee.taltech.iti0302.learning.controller;
 
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
 import ee.taltech.iti0302.learning.dto.response.CourseParticipationDto;
 import ee.taltech.iti0302.learning.service.CourseParticipationService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.List;
 
 import static org.springframework.http.HttpStatus.CREATED;
 
@@ -39,7 +41,7 @@ public class CourseParticipationController {
             @ApiResponse(responseCode = "500", description = "Internal server error",
                     content = @Content)
     })
-    @PostMapping("courseId")
+    @PostMapping("{courseId}")
     @ResponseStatus(CREATED)
     @PreAuthorize("hasAnyAuthority('STUDENT')")
     public CourseParticipationDto createCourseParticipation(Principal principal,
@@ -49,5 +51,11 @@ public class CourseParticipationController {
         CourseParticipationDto createdParticipation = courseParticipationService.createCourseParticipation(principal.getName(), courseId);
         log.info("Course participation created successfully with ID: {}", createdParticipation.getId());
         return createdParticipation;
+    }
+
+    @GetMapping()
+    @PreAuthorize("hasAnyAuthority('STUDENT')")
+    public List<CourseDto> getAllCoursesByUser(Principal principal) {
+        return courseParticipationService.getAllCoursesByUser(principal.getName());
     }
 }

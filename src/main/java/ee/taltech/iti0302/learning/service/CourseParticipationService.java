@@ -1,7 +1,9 @@
 package ee.taltech.iti0302.learning.service;
 
+import ee.taltech.iti0302.learning.dto.response.CourseDto;
 import ee.taltech.iti0302.learning.entity.Course;
 import ee.taltech.iti0302.learning.entity.User;
+import ee.taltech.iti0302.learning.mapper.CourseMapper;
 import ee.taltech.iti0302.learning.repository.CourseParticipationRepository;
 import ee.taltech.iti0302.learning.dto.response.CourseParticipationDto;
 import ee.taltech.iti0302.learning.entity.CourseParticipation;
@@ -12,6 +14,9 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 public class CourseParticipationService {
@@ -20,6 +25,7 @@ public class CourseParticipationService {
     private final NotificationService notificationService;
     private final UserRepository userRepository;
     private final CourseRepository courseRepository;
+    private final CourseMapper courseMapper;
 
     public CourseParticipationDto createCourseParticipation(String email, long courseId) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found"));
@@ -36,5 +42,11 @@ public class CourseParticipationService {
         notificationService.createNotification(teacherMessage, course.getAuthor().getUserId());
         notificationService.createNotification(studentMessage, user.getUserId());
         return courseParticipationMapper.toDtoFromEntity(courseParticipation);
+    }
+
+    public List<CourseDto> getAllCoursesByUser(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found"));
+        List<CourseParticipation> participations = courseParticipationRepository.findAllByUser(user);
+        return courseMapper.toEntity(participations);
     }
 }

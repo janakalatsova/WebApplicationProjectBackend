@@ -22,7 +22,7 @@ public class NotificationService {
     private final NotificationMapper notificationMapper;
     private final UserRepository userRepository;
 
-    public NotificationDto createNotification(String message, long userId) {
+    public void createNotification(String message, long userId) {
         User user = userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found"));
         Notification notification = new Notification();
         notification.setUser(user);
@@ -30,7 +30,6 @@ public class NotificationService {
         notification.setStatus(false);
         notification.setMessage(message);
         notificationRepository.save(notification);
-        return notificationMapper.toDtoFromEntity(notification);
     }
 
     public List<NotificationDto> getUsersNotifications(long userId) {
