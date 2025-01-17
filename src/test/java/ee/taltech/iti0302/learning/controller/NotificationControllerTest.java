@@ -14,14 +14,10 @@ public class NotificationControllerTest extends AbstractIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
-    /**
-     * Test retrieving notifications for a user.
-     * Assumes a user with ID 1 exists and has notifications in the database.
-     */
     @Test
     @WithMockUser(username = "john.doe@example.com", authorities = "STUDENT")
     void testGetUsersNotifications() throws Exception {
-        mockMvc.perform(get("/api/notification/3")
+        mockMvc.perform(get("/api/notification")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").isNotEmpty())
@@ -30,10 +26,6 @@ public class NotificationControllerTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$[0].status").isBoolean());
     }
 
-    /**
-     * Test marking a notification as read.
-     * Assumes a notification with ID 1 exists in the database.
-     */
     @Test
     @WithMockUser(username = "john.doe@example.com", authorities = "STUDENT")
     void testReadNotification() throws Exception {
@@ -41,7 +33,7 @@ public class NotificationControllerTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(get("/api/notification/3")
+        mockMvc.perform(get("/api/notification")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].status").value(true));

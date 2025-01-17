@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,23 +38,39 @@ class NotificationServiceTest {
 
     @Test
     void getUsersNotifications() {
-        // Arrange
-        long userId = 1L;
-        Notification notification = new Notification();
-        notification.setMessage("Test message");
-        NotificationDto notificationDto = new NotificationDto();
-        notificationDto.setMessage("Test message");
+        /// Arrange
+        String email = "test@test.com";
 
-        when(notificationRepository.findAllByUser_UserId(userId)).thenReturn(List.of(notification));
-        when(notificationMapper.toDtoList(List.of(notification))).thenReturn(List.of(notificationDto));
+        // Mock user
+        User user = new User();
+        user.setUserId(123L);
+        user.setName("Test User");
+        user.setEmail(email);
+
+        // Mock notifications
+        Notification notification = new Notification();
+        notification.setId(1L);
+        notification.setMessage("Test Notification");
+        notification.setUser(user);
+        List<Notification> notifications = Arrays.asList(notification);
+
+        // Mock DTO
+        NotificationDto notificationDto = new NotificationDto();
+        notificationDto.setId(1L);
+        notificationDto.setMessage("Test Notification");
+
+        // Mock repository and mapper behavior
+        when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
+        when(notificationRepository.findAllByUser_UserId(user.getUserId())).thenReturn(notifications);
+        when(notificationMapper.toDtoList(notifications)).thenReturn(Arrays.asList(notificationDto));
 
         // Act
-        List<NotificationDto> result = notificationService.getUsersNotifications(userId);
+        List<NotificationDto> result = notificationService.getUsersNotifications(email);
 
         // Assert
-        assertNotNull(result, "The result should not be null");
-        assertEquals(1, result.size(), "The result size is incorrect");
-        assertEquals("Test message", result.get(0).getMessage(), "The message in the result is incorrect");
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(notificationDto, result.get(0));
     }
 
 

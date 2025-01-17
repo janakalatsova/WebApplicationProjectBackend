@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -135,14 +136,17 @@ class CourseParticipationServiceTest {
         course.setAuthor(courseAuthor);
 
         CourseDto courseDto = new CourseDto();
+        courseDto.setId(courseId);
+        courseDto.setName("Test Course");
 
         CourseParticipation courseParticipation = new CourseParticipation();
         courseParticipation.setUser(user);
         courseParticipation.setCourse(course);
 
+        // Mock the repository and mapper behavior
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
         when(courseParticipationRepository.findAllByUser(user)).thenReturn(Arrays.asList(courseParticipation));
-        when(courseMapper.toEntity(Arrays.asList(courseParticipation))).thenReturn(Arrays.asList(courseDto));
+        when(courseMapper.toDtoList(anyList())).thenReturn(Arrays.asList(courseDto));
 
         // Act
         List<CourseDto> result = courseParticipationService.getAllCoursesByUser(email);

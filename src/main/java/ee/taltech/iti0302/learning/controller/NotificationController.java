@@ -6,6 +6,7 @@ import ee.taltech.iti0302.learning.service.NotificationService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.method.P;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,10 +21,10 @@ import java.util.List;
 public class NotificationController {
     private final NotificationService notificationService;
 
-    @GetMapping("/{userId}")
+    @GetMapping()
     @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
-    public List<NotificationDto> getUsersNotifications(@PathVariable long userId) {
-        return notificationService.getUsersNotifications(userId);
+    public List<NotificationDto> getUsersNotifications(Principal principal) {
+        return notificationService.getUsersNotifications(principal.getName());
     }
 
     @PutMapping("{notificationId}")
