@@ -1,11 +1,6 @@
 package ee.taltech.iti0302.learning.service;
 
-import ee.taltech.iti0302.learning.controller.PageResponse;
 import ee.taltech.iti0302.learning.dto.request.FeedbackRequest;
-import ee.taltech.iti0302.learning.dto.request.criteria.CourseSearchCriteria;
-import ee.taltech.iti0302.learning.dto.request.criteria.CourseSpecifications;
-import ee.taltech.iti0302.learning.dto.request.criteria.FeedbackSearchCriteria;
-import ee.taltech.iti0302.learning.dto.response.CourseDto;
 import ee.taltech.iti0302.learning.dto.response.FeedbackDto;
 import ee.taltech.iti0302.learning.entity.Course;
 import ee.taltech.iti0302.learning.entity.Feedback;

@@ -20,7 +20,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class TimetableServiceTest {
+class TimetableServiceTest {
 
     @Mock
     private TimetableRepository timetableRepository;
@@ -111,12 +111,12 @@ public class TimetableServiceTest {
     void testUpdateTimetable_shouldThrowExceptionWhenTimetableNotFound() {
         // Arrange
         long timetableId = 1L;
-        TimetableRequest timetableRequest = new TimetableRequest();
+        TimetableRequest timetableRequest1 = new TimetableRequest();
 
         when(timetableRepository.findById(timetableId)).thenReturn(Optional.empty()); // Расписание не найдено
 
         // Act & Assert
-        assertThrows(EntityNotFoundException.class, () -> timetableService.updateTimetable(timetableId, timetableRequest));
+        assertThrows(EntityNotFoundException.class, () -> timetableService.updateTimetable(timetableId, timetableRequest1));
     }
 
 
