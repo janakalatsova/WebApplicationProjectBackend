@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,47 +45,6 @@ public class UserController {
         List<UserDto> users = userService.getAllUser(role);
         log.info("Retrieved {} users", users.size());
         return users;
-    }
-
-    @Operation(
-            summary = "Retrieve a user by ID",
-            description = "Fetch a specific user based on their ID."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Successfully retrieved user"),
-            @ApiResponse(responseCode = "404", description = "User not found")
-    })
-    @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
-    public UserDto getUserById(
-            @Parameter(description = "ID of the user to retrieve", required = true)
-            @PathVariable long id) {
-        log.info("Request received to get user with ID: {}", id);
-        UserDto user = userService.getUserById(id);
-        log.info("Retrieved user: {}", user);
-        return user;
-    }
-
-    @Operation(
-            summary = "Update a user",
-            description = "Update the details of a user with the given ID."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "User updated successfully"),
-            @ApiResponse(responseCode = "404", description = "User not found"),
-            @ApiResponse(responseCode = "400", description = "Invalid user data")
-    })
-    @PutMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
-    public UserDto updateUser(
-            @Parameter(description = "ID of the user to update", required = true)
-            @PathVariable long id,
-            @Parameter(description = "Updated user data", required = true)
-            @Valid @RequestBody UserDto userDto) {
-        log.info("Request received to update user with ID: {}. New data: {}", id, userDto);
-        UserDto updatedUser = userService.updateUser(id, userDto);
-        log.info("User updated successfully with ID: {}", id);
-        return updatedUser;
     }
 
     @Operation(

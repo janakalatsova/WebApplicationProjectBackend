@@ -25,20 +25,6 @@ public class UserService {
                 .toList());
     }
 
-    public UserDto getUserById(long id) {
-        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));
-        return userMapper.toUserDto(userEntity);
-    }
-
-    public UserDto updateUser(long id, UserDto userDto) {
-        final User userEntity = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));
-        userEntity.setName(userDto.getName());
-        userEntity.setPassword(userDto.getPassword());
-
-        userRepository.save(userEntity);
-        return userMapper.toUserDto(userEntity);
-    }
-
     public void deleteUser(long id) {
         final User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(USER_NOT_FOUND));

@@ -32,8 +32,9 @@ public class NotificationService {
         notificationRepository.save(notification);
     }
 
-    public List<NotificationDto> getUsersNotifications(long userId) {
-        return notificationMapper.toDtoList(notificationRepository.findAllByUser_UserId(userId));
+    public List<NotificationDto> getUsersNotifications(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found"));
+        return notificationMapper.toDtoList(notificationRepository.findAllByUser_UserId(user.getUserId()));
     }
 
     public void readNotification(long id) {

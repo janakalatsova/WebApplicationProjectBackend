@@ -29,66 +29,6 @@ class UserServiceTest {
     @Mock
     private UserMapper userMapper;
 
-    @Test
-    void getUserById_success() {
-        // Arrange
-        long userId = 1L;
-        User user = new User();
-        UserDto userDto = new UserDto();
-        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(userMapper.toUserDto(user)).thenReturn(userDto);
-
-        // Act
-        UserDto result = userService.getUserById(userId);
-
-        // Assert
-        assertEquals(userDto, result);
-    }
-
-    @Test
-    void getUserById_userNotFound() {
-        // Arrange
-        long userId = 1L;
-        when(userRepository.findById(userId)).thenReturn(Optional.empty());
-
-        // Act & Assert
-        assertThrows(EntityNotFoundException.class, () -> userService.getUserById(userId));
-    }
-
-    @Test
-    void updateUser_success() {
-        // Arrange
-        long userId = 1L;
-        UserDto userDto = new UserDto();
-        userDto.setName("Updated Name");
-        userDto.setPassword("UpdatedPassword");
-        User user = new User();
-
-        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(userMapper.toUserDto(user)).thenReturn(userDto);
-
-        // Act
-        UserDto updatedUserDto = userService.updateUser(userId, userDto);
-
-        // Assert
-        assertEquals(userDto.getName(), updatedUserDto.getName());
-        assertEquals(userDto.getPassword(), updatedUserDto.getPassword());
-    }
-
-    @Test
-    void updateUser_shouldThrowExceptionWhenUserNotFound() {
-        // Arrange
-        long userId = 1L;
-        UserDto userDto = new UserDto();
-        userDto.setName("Updated Name");
-        userDto.setPassword("UpdatedPassword");
-
-        when(userRepository.findById(userId)).thenReturn(Optional.empty()); // Пользователь не найден
-
-        // Act & Assert
-        assertThrows(EntityNotFoundException.class, () -> userService.updateUser(userId, userDto));
-    }
-
 
     @Test
     void deleteUser_success() {

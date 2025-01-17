@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.method.P;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,25 +26,10 @@ import java.util.List;
 public class NotificationController {
     private final NotificationService notificationService;
 
-    @Operation(
-            summary = "Get notifications for a user",
-            description = "Fetches the list of notifications for the specified user."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Notifications retrieved successfully",
-                    content = @Content(schema = @Schema(implementation = NotificationDto.class))),
-            @ApiResponse(responseCode = "404", description = "User not found", content = @Content),
-            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-    })
-    @GetMapping("/{userId}")
+    @GetMapping()
     @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
-    public List<NotificationDto> getUsersNotifications(
-            @Parameter(description = "User ID to fetch notifications for", required = true)
-            @PathVariable long userId) {
-        log.info("Request received to get notifications for user with ID: {}", userId);
-        List<NotificationDto> notifications = notificationService.getUsersNotifications(userId);
-        log.info("Retrieved {} notifications for user with ID: {}", notifications.size(), userId);
-        return notifications;
+    public List<NotificationDto> getUsersNotifications(Principal principal) {
+        return notificationService.getUsersNotifications(principal.getName());
     }
 
     @Operation(
