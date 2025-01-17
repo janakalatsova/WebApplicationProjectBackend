@@ -4,7 +4,6 @@ import ee.taltech.iti0302.learning.dto.request.TimetableRequest;
 import ee.taltech.iti0302.learning.dto.response.TimetableDto;
 import ee.taltech.iti0302.learning.entity.Course;
 import ee.taltech.iti0302.learning.entity.Timetable;
-import ee.taltech.iti0302.learning.entity.User;
 import ee.taltech.iti0302.learning.mapper.TimetableMapper;
 import ee.taltech.iti0302.learning.repository.CourseRepository;
 import ee.taltech.iti0302.learning.repository.TimetableRepository;
