@@ -1,8 +1,13 @@
 package ee.taltech.iti0302.learning.controller;
 
-import ee.taltech.iti0302.learning.dto.response.CourseDto;
 import ee.taltech.iti0302.learning.dto.response.NotificationDto;
 import ee.taltech.iti0302.learning.service.NotificationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,9 +32,21 @@ public class NotificationController {
         return notificationService.getUsersNotifications(principal.getName());
     }
 
+    @Operation(
+            summary = "Mark notification as read",
+            description = "Marks a notification as read for the user."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Notification marked as read", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Notification not found", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @PutMapping("{notificationId}")
     @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
-    public void readNotification(@PathVariable long notificationId) {
+    public void readNotification(@Parameter(description = "Notification ID to mark as read", required = true)
+                                 @PathVariable long notificationId) {
+        log.info("Request received to mark notification with ID: {} as read", notificationId);
         notificationService.readNotification(notificationId);
+        log.info("Notification with ID: {} marked as read", notificationId);
     }
 }

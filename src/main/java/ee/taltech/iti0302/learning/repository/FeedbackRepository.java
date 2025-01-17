@@ -2,7 +2,6 @@ package ee.taltech.iti0302.learning.repository;
 
 import ee.taltech.iti0302.learning.entity.Feedback;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 

@@ -2,7 +2,6 @@ package ee.taltech.iti0302.learning.service;
 
 import ee.taltech.iti0302.learning.dto.response.NotificationDto;
 import ee.taltech.iti0302.learning.entity.Notification;
-import ee.taltech.iti0302.learning.entity.User;
 import ee.taltech.iti0302.learning.mapper.NotificationMapper;
 import ee.taltech.iti0302.learning.repository.NotificationRepository;
 import ee.taltech.iti0302.learning.repository.UserRepository;
@@ -13,8 +12,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.Instant;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
