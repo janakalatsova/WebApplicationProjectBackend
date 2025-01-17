@@ -45,17 +45,32 @@ public class CourseParticipationController {
     @ResponseStatus(CREATED)
     @PreAuthorize("hasAnyAuthority('STUDENT')")
     public CourseParticipationDto createCourseParticipation(Principal principal,
-            @Parameter(description = "Details for creating course participation", required = true)
-            @PathVariable long courseId) {
-        log.info("Request received to create course participation to course with ID: {}", courseId);
+                                                            @Parameter(description = "Details for creating course participation", required = true)
+                                                            @PathVariable long courseId) {
+        log.info("Request received to create course participation for user: {} to course with ID: {}",
+                principal.getName(), courseId);
         CourseParticipationDto createdParticipation = courseParticipationService.createCourseParticipation(principal.getName(), courseId);
-        log.info("Course participation created successfully with ID: {}", createdParticipation.getId());
+        log.info("Course participation created successfully for user: {} with participation ID: {}",
+                principal.getName(), createdParticipation.getId());
         return createdParticipation;
     }
 
+    @Operation(
+            summary = "Get all courses the user is participating in",
+            description = "Returns a list of courses a user is currently participating in."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of courses the user is participating in",
+                    content = @Content(schema = @Schema(implementation = CourseDto.class))),
+            @ApiResponse(responseCode = "500", description = "Internal server error",
+                    content = @Content)
+    })
     @GetMapping()
     @PreAuthorize("hasAnyAuthority('STUDENT')")
     public List<CourseDto> getAllCoursesByUser(Principal principal) {
-        return courseParticipationService.getAllCoursesByUser(principal.getName());
+        log.info("Request received to get all courses for user: {}", principal.getName());
+        List<CourseDto> courses = courseParticipationService.getAllCoursesByUser(principal.getName());
+        log.info("User: {} is enrolled in {} courses", principal.getName(), courses.size());
+        return courses;
     }
 }
