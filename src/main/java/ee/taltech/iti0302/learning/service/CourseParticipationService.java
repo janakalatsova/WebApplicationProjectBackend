@@ -47,6 +47,6 @@ public class CourseParticipationService {
     public List<CourseDto> getAllCoursesByUser(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found"));
         List<CourseParticipation> participations = courseParticipationRepository.findAllByUser(user);
-        return courseMapper.toEntity(participations);
+        return courseMapper.toDtoList(participations.stream().map(CourseParticipation::getCourse).toList());
     }
 }

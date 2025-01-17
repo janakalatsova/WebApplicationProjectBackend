@@ -21,12 +21,13 @@ public class NotificationController {
     private final NotificationService notificationService;
 
     @GetMapping("/{userId}")
+    @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
     public List<NotificationDto> getUsersNotifications(@PathVariable long userId) {
         return notificationService.getUsersNotifications(userId);
     }
 
     @PutMapping("{notificationId}")
-    @PreAuthorize("hasAnyAuthority('STUDENT')")
+    @PreAuthorize("hasAnyAuthority('STUDENT', 'TEACHER', 'ADMIN')")
     public void readNotification(@PathVariable long notificationId) {
         notificationService.readNotification(notificationId);
     }

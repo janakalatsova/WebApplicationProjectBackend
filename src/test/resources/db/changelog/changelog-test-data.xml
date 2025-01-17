@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="db/changelog/db.changelog-master.xml"/>
+
+    <!-- Insert Users -->
+    <changeSet id="1-insert-users" author="heli-anne kotkas">
+        <insert tableName="users">
+            <column name="user_id" value="3" />
+            <column name="name" value="John Doe" />
+            <column name="email" value="john.doe@example.com" />
+            <column name="password" value="password12345" />
+            <column name="role" value="STUDENT" />
+        </insert>
+        <insert tableName="users">
+            <column name="user_id" value="4" />
+            <column name="name" value="Jane Smith" />
+            <column name="email" value="jane.smith@example.com" />
+            <column name="password" value="password123" />
+            <column name="role" value="TEACHER" />
+        </insert>
+    </changeSet>
+
+    <!-- Insert Courses -->
+    <changeSet id="2-insert-courses" author="heli-anne kotkas">
+        <insert tableName="courses">
+
+            <column name="name" value="Introduction to Testing" />
+            <column name="description" value="A beginner's guide to testing." />
+            <column name="author_id" value="4" />
+            <column name="category" value="Software Engineering" />
+        </insert>
+        <insert tableName="courses">
+
+            <column name="name" value="Advanced Testing" />
+            <column name="description" value="A guide to testing." />
+            <column name="author_id" value="4" />
+            <column name="category" value="Software Engineering" />
+        </insert>
+    </changeSet>
+
+    <!-- Insert Course Participation -->
+    <changeSet id="3-insert-course-participation" author="heli-anne kotkas">
+        <insert tableName="course_participation">
+            <column name="course_id" value="1" />
+            <column name="user_id" value="3" />
+        </insert>
+    </changeSet>
+
+    <!-- Insert Timetable -->
+    <changeSet id="4-insert-timetable" author="heli-anne kotkas">
+        <insert tableName="timetable">
+            <column name="course_id" value="1" />
+            <column name="start_time" value="10:00:00" />
+            <column name="end_time" value="12:00:00" />
+            <column name="duration" value="120" />
+            <column name="day_of_week" value="Monday" />
+        </insert>
+    </changeSet>
+
+    <!-- Insert Feedback -->
+    <changeSet id="5-insert-feedback" author="heli-anne kotkas">
+        <insert tableName="feedback">
+            <column name="course_id" value="1" />
+            <column name="student_id" value="3" />
+            <column name="feedback_text" value="Great course!" />
+            <column name="rating" value="5" />
+        </insert>
+    </changeSet>
+
+    <!-- Insert Notification -->
+    <changeSet id="6-insert-notification" author="heli-anne kotkas">
+        <insert tableName="notifications">
+            <column name="user_id" value="3" />
+            <column name="message" value="notification" />
+            <column name="status" value="false" />
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP" />
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
