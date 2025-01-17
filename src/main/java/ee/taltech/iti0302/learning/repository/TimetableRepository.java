@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
 public interface TimetableRepository extends JpaRepository<Timetable, Long> {
     List<Timetable> findAllByCourse_Author_Email(String email);
     Timetable findTimetableByCourse_Id(long courseId);

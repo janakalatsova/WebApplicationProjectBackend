@@ -17,6 +17,4 @@ public interface CourseMapper {
     CourseDto toDtoFromEntity(Course course);
 
     List<CourseDto> toDtoList(List<Course> courses);
-
-    List<CourseDto> toEntity(List<CourseParticipation> courseParticipation);
 }

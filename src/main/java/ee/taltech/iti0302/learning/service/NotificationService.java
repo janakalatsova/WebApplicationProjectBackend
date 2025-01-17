@@ -36,12 +36,9 @@ public class NotificationService {
         return notificationMapper.toDtoList(notificationRepository.findAllByUser_UserId(userId));
     }
 
-    public void deleteNotification(long id) {
-        notificationRepository.deleteById(id);
-    }
-
     public void readNotification(long id) {
         Notification notification = notificationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Notification not found"));
         notification.setStatus(true);
+        notificationRepository.save(notification);
     }
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="2024-01-16-update-cascades-course-user" author="heli-anne kotkas">
+        <dropForeignKeyConstraint baseTableName="courses" constraintName="fk_courses_users"/>
+        <addForeignKeyConstraint baseTableName="courses"
+                                 baseColumnNames="author_id"
+                                 constraintName="fk_courses_users"
+                                 referencedTableName="users"
+                                 referencedColumnNames="user_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
